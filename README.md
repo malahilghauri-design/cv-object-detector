@@ -8,6 +8,30 @@ model and no external service.
 Author: Malahil Ghauri, BS Artificial Intelligence, The Islamia University
 of Bahawalpur, Pakistan. December 2026.
 
+## Headline comparison
+
+Question: which pipeline stages earn their place? Ablation run
+12 December 2026 with `python3 scripts/run_comparison.py` on all 300
+frames of the synthetic video (640 by 480, 6 shapes per frame, seed
+42 generation, exact ground truth). Full data:
+`output/comparison.json`. Figure: `output/figures/comparison.png`.
+
+| Condition | Mean precision | Mean recall | Exact match frames | Effective FPS in ablation run |
+| --- | --- | --- | --- | --- |
+| B0 global Otsu threshold | 0.8890 | 0.8156 | 153/300 | 65.37 |
+| P1 shipped pipeline | 0.8914 | 0.8239 | 158/300 | 28.86 |
+| P2 no Gaussian blur | 0.8909 | 0.8222 | 155/300 | 39.42 |
+| P3 no morphology opening | 0.8897 | 0.8206 | 155/300 | 38.06 |
+
+Honest reading: the shipped pipeline is the most accurate condition
+and also the slowest in this run. The accuracy gaps are small, under
+1 point of recall against every ablation. Ablation timing was
+measured on a shared machine with other work running, so it is not
+comparable with the 126.58 FPS headline throughput from the original
+run in `output/summary.json`. Accuracy is deterministic on this
+video and does reproduce. Claims and evidence:
+`docs/CLAIMS_LEDGER.md`. Reproduction steps: `REPRODUCIBILITY.md`.
+
 ## What it does
 
 Given a video, the pipeline:

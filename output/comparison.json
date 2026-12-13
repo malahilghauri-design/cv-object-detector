@@ -1,0 +1,41 @@
+{
+  "scope": "300 synthetic frames, 640 by 480, 6 shapes per frame, seed 42 generation, exact ground truth",
+  "conditions": [
+    {
+      "condition": "B0 global Otsu threshold",
+      "frames": 300,
+      "mean_precision": 0.889,
+      "mean_recall": 0.8156,
+      "exact_match_frames": 153,
+      "exact_match_rate": 0.51,
+      "effective_fps": 65.37
+    },
+    {
+      "condition": "P1 shipped pipeline",
+      "frames": 300,
+      "mean_precision": 0.8914,
+      "mean_recall": 0.8239,
+      "exact_match_frames": 158,
+      "exact_match_rate": 0.5267,
+      "effective_fps": 28.86
+    },
+    {
+      "condition": "P2 no Gaussian blur",
+      "frames": 300,
+      "mean_precision": 0.8909,
+      "mean_recall": 0.8222,
+      "exact_match_frames": 155,
+      "exact_match_rate": 0.5167,
+      "effective_fps": 39.42
+    },
+    {
+      "condition": "P3 no morphology opening",
+      "frames": 300,
+      "mean_precision": 0.8897,
+      "mean_recall": 0.8206,
+      "exact_match_frames": 155,
+      "exact_match_rate": 0.5167,
+      "effective_fps": 38.06
+    }
+  ]
+}
