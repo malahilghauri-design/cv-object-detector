@@ -32,6 +32,12 @@ run in `output/summary.json`. Accuracy is deterministic on this
 video and does reproduce. Claims and evidence:
 `docs/CLAIMS_LEDGER.md`. Reproduction steps: `REPRODUCIBILITY.md`.
 
+## Demo
+
+Open `demo/index.html` locally, or view the raw file at
+https://raw.githubusercontent.com/malahilghauri-design/cv-object-detector/main/demo/index.html
+The demo replays the recorded ablation below; it does not run the detector live.
+
 ## What it does
 
 Given a video, the pipeline:

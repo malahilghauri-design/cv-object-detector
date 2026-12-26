@@ -1,49 +1,146 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>CV Object Detector by Malahil Ghauri</title><style>
-*{box-sizing:border-box}body{margin:0;font-family:Arial,sans-serif;background:#0a0f1e;color:#eaf2ff;overflow-x:hidden}
-body::before{content:"";position:fixed;inset:0;background-image:linear-gradient(#38bdf822 1px,transparent 1px),linear-gradient(90deg,#38bdf822 1px,transparent 1px);background-size:44px 44px;pointer-events:none}
-.glow{position:fixed;width:46vw;height:46vw;border-radius:50%;filter:blur(100px);opacity:.32;pointer-events:none;animation:drift 13s ease-in-out infinite alternate}
-.g1{background:#38bdf8;right:-14vw;top:-16vw}.g2{background:#facc15;left:-18vw;bottom:-22vw;animation-delay:-6s}
-@keyframes drift{to{transform:translate(-5vw,5vh) scale(1.14)}}
-main{position:relative;max-width:1160px;margin:auto;padding:30px 22px 72px}
-.top{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;color:#9db4d8;font-size:13px;letter-spacing:.13em;text-transform:uppercase}
-.hero{display:grid;grid-template-columns:1.15fr .85fr;gap:34px;align-items:center;padding:52px 0 30px}
-h1{font-size:clamp(44px,7vw,82px);line-height:.96;margin:0 0 16px}h1 em{font-style:normal;color:#38bdf8}
-.tag{font-size:clamp(19px,2.6vw,27px);line-height:1.45;color:#9db4d8;margin:0}
-.scene{background:#121c36dd;border:2px solid #38bdf855;border-radius:10px;padding:20px;box-shadow:0 28px 70px #38bdf830;animation:float 6s ease-in-out infinite}
-.scene svg{width:100%;height:auto;display:block}.scene p{text-align:center;font-weight:700;color:#38bdf8;margin:8px 0 2px;font-size:18px}
-@keyframes float{50%{transform:translateY(-8px)}}
-.dash{stroke-dasharray:14 10;animation:dash 2.4s linear infinite}@keyframes dash{to{stroke-dashoffset:-48}}
-.pulse{transform-origin:center;animation:pulse 2.6s ease-in-out infinite}@keyframes pulse{50%{opacity:.45}}
-.spin{transform-origin:160px 155px;animation:spin 14s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}
-.tilt{transform-origin:160px 120px;animation:tilt 4s ease-in-out infinite}@keyframes tilt{50%{transform:rotate(3deg)}}
-.rise{transform-origin:bottom;animation:rise 2.8s ease-in-out infinite}@keyframes rise{50%{transform:scaleY(.82)}}
-.scan{animation:scan 3.4s ease-in-out infinite}@keyframes scan{50%{transform:translateY(165px)}}
-.q{padding:24px;border-left:7px solid #facc15;background:#121c36dd;border-radius:10px;font-size:19px;line-height:1.65}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:16px;margin:26px 0}
-.card{padding:22px;background:#121c36dd;border:1px solid #38bdf844;border-top:7px solid var(--c);border-radius:10px;transition:.3s}
-.card:hover{transform:translateY(-7px) rotate(-.5deg);box-shadow:0 22px 48px #38bdf833}
-.card span{color:#9db4d8;text-transform:uppercase;letter-spacing:.1em;font-size:12px}.card strong{display:block;font-size:34px;margin:10px 0 6px;color:var(--c)}.card small{color:#9db4d8;font-size:15px}
-h2{font-size:34px;margin:42px 0 18px}.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}
-.step{padding:22px;border-radius:10px;background:linear-gradient(150deg,var(--c),#facc15);color:#fff;min-height:145px;transition:.3s}
-.step:hover{transform:translateY(-6px) scale(1.02)}.step b{font-size:42px;opacity:.55}.step h3{font-size:22px;margin:10px 0 0}
-table{width:100%;border-collapse:collapse;background:#121c36dd;border-radius:10px;overflow:hidden}
-th,td{padding:16px;text-align:left;border-bottom:1px solid #38bdf833}th{background:#38bdf8;color:#fff}tr:hover td{background:#facc1518}
-.limit{margin-top:34px;padding:22px;border:2px dashed #4ade80;background:#121c36dd;border-radius:10px;line-height:1.65}
-footer{margin-top:42px;color:#9db4d8;line-height:1.7}footer a{color:#38bdf8;font-weight:700}
-.reveal{opacity:0;transform:translateY(24px);transition:.75s}.reveal.on{opacity:1;transform:none}
-@media(max-width:760px){.hero{grid-template-columns:1fr}}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
-</style></head><body><div class="glow g1"></div><div class="glow g2"></div><main>
-<div class="top"><span>Malahil Ghauri</span><span>BS Artificial Intelligence student</span><span>Measured results, honest limits</span></div>
-<section class="hero"><div><h1>CV Object Detector</h1><p class="tag">Object detection measured with precision and recall.</p></div>
-<div class="scene"><svg viewBox="0 0 320 310" role="img" aria-label="camera illustration"><rect x="35" y="60" width="250" height="185" rx="16" fill="none" stroke="#38bdf8" stroke-width="5"/><rect class="pulse" x="80" y="105" width="95" height="90" fill="none" stroke="#facc15" stroke-width="5"/><rect x="195" y="85" width="62" height="62" fill="none" stroke="#4ade80" stroke-width="5"/><line class="scan" x1="45" y1="70" x2="275" y2="70" stroke="#facc15" stroke-width="4"/></svg><p>Boxes, scores, honest misses</p></div></section>
-<section class="q reveal"><b>Research question.</b> On synthetic labelled images, how often is a detection right, and how often is an object missed?</section>
-<section class="grid reveal"><article class="card" style="--c:#38bdf8"><span>Precision</span><strong>0.8914</strong><small>synthetic</small></article><article class="card" style="--c:#facc15"><span>Recall</span><strong>0.8239</strong><small>synthetic</small></article><article class="card" style="--c:#4ade80"><span>Data</span><strong>Synthetic</strong><small>labelled</small></article><article class="card" style="--c:#38bdf8"><span>Focus</span><strong>Detection</strong><small>boxes and scores</small></article></section>
-<h2 class="reveal">How it works</h2><section class="steps reveal"><article class="step" style="--c:#38bdf8"><b>01</b><h3>Read the image</h3></article><article class="step" style="--c:#facc15"><b>02</b><h3>Detect objects</h3></article><article class="step" style="--c:#4ade80"><b>03</b><h3>Score confidence</h3></article><article class="step" style="--c:#38bdf8"><b>04</b><h3>Draw boxes</h3></article></section>
-<h2 class="reveal">Measured comparison</h2><section class="reveal"><table><tr><th>Method or set</th><th>Result</th><th>Reading</th></tr><tr><td>Precision</td><td><b>0.8914</b></td><td>Synthetic labelled set</td></tr><tr><td>Recall</td><td><b>0.8239</b></td><td>Synthetic labelled set</td></tr></table></section>
-<section class="limit reveal"><b>Honest limits.</b> Synthetic data, labelled. Real camera images will score lower.</section>
-<footer>Built and measured by Malahil Ghauri, BS AI student at The Islamia University of Bahawalpur. Code, docs, claims ledger and reproduction notes live in the repository.<br>
-<a href="https://github.com/malahilghauri-design/cv-object-detector">github.com/malahilghauri-design/cv-object-detector</a></footer></main>
-<script>const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('on')}),{threshold:.1});document.querySelectorAll('.reveal').forEach(el=>io.observe(el));</script>
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CV Object Detector — measured results by Malahil Ghauri</title>
+<meta name="description" content="OpenCV contour pipeline on 300 synthetic frames: mean precision 0.8914, mean recall 0.8239, 158 exact-match frames, with ablation comparison.">
+<style>
+:root{--ink:#e8f1ff;--mut:#9db4d8;--sky:#38bdf8;--amber:#facc15;--green:#4ade80;--bg:#0a0f1e;--card:#121c36;--line:#24365e}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;font-family:"Segoe UI",system-ui,-apple-system,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6;
+background-image:linear-gradient(rgba(56,189,248,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(56,189,248,.07) 1px,transparent 1px);background-size:44px 44px}
+h1,h2{font-family:Verdana,Geneva,sans-serif;line-height:1.15}
+.skip{position:absolute;left:-9999px;top:0;background:var(--amber);color:#111;padding:10px 16px;z-index:50;font-weight:700}
+.skip:focus{left:0}
+:focus-visible{outline:3px solid var(--amber);outline-offset:2px;border-radius:4px}
+nav{position:sticky;top:0;z-index:20;background:rgba(10,15,30,.96);border-bottom:1px solid var(--line)}
+nav .in{max-width:1080px;margin:auto;padding:10px 20px;display:flex;gap:18px;flex-wrap:wrap;align-items:center}
+nav b{color:var(--sky)}nav a{color:var(--ink);text-decoration:none;font-size:15px}nav a:hover{color:var(--amber);text-decoration:underline}
+main{max-width:1080px;margin:auto;padding:8px 20px 64px}
+.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:32px;align-items:center;padding:44px 0 20px}
+.eyebrow{letter-spacing:.14em;text-transform:uppercase;font-size:12px;color:var(--amber);font-weight:700}
+h1{font-size:clamp(36px,6vw,60px);margin:8px 0 14px}h1 em{font-style:normal;color:var(--sky)}
+.tag{font-size:19px;color:var(--mut);margin:0}
+.scene{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;box-shadow:0 18px 44px rgba(0,0,0,.45)}
+.scene svg{width:100%;height:auto;display:block}.scene p{text-align:center;color:var(--sky);font-weight:700;margin:8px 0 2px}
+.scanline{animation:scan 3.6s ease-in-out infinite}@keyframes scan{50%{transform:translateY(168px)}}
+.pulsebox{animation:pulse 2.6s ease-in-out infinite}@keyframes pulse{50%{opacity:.35}}
+.drift{animation:drift 7s ease-in-out infinite alternate}@keyframes drift{to{transform:translate(14px,10px)}}
+h2{font-size:28px;margin:44px 0 14px}
+.q{border-left:6px solid var(--amber);background:var(--card);border-radius:0 14px 14px 0;padding:18px 22px;font-size:18px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px;margin:20px 0}
+.card{background:var(--card);border:1px solid var(--line);border-top:6px solid var(--c);border-radius:14px;padding:18px}
+.card span{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--mut)}
+.card strong{display:block;font-size:32px;color:var(--c);margin:6px 0 2px}.card small{color:var(--mut)}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px}
+label{font-weight:700;display:block;margin-bottom:8px}
+select{font:inherit;padding:10px 14px;border-radius:10px;border:1px solid var(--sky);background:#0a0f1e;color:var(--ink);max-width:100%}
+.bar-row{display:grid;grid-template-columns:150px 1fr 76px;gap:12px;align-items:center;margin:12px 0}
+.bar{height:18px;background:#1b2a4d;border-radius:99px;overflow:hidden}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--sky),var(--green));border-radius:99px;transition:width .6s ease}
+.readout{font-size:18px;margin:14px 0 0}.readout b{color:var(--amber)}
+.tblwrap{overflow-x:auto;border:1px solid var(--line);border-radius:14px;background:var(--card)}
+table{width:100%;border-collapse:collapse;min-width:640px}
+th,td{padding:13px 16px;text-align:left;border-bottom:1px solid var(--line)}
+th{background:#16305c;color:#fff}tr:last-child td{border-bottom:0}
+.limit{border:2px dashed var(--green);background:var(--card);border-radius:14px;padding:20px 22px}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}
+.step{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
+.step b{color:var(--amber);font-size:26px}.step h3{margin:6px 0 4px}.step p{margin:0;color:var(--mut)}
+footer{margin-top:44px;color:var(--mut)}footer a{color:var(--sky);font-weight:700}
+@media(max-width:760px){.hero{grid-template-columns:1fr}.bar-row{grid-template-columns:104px 1fr 64px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style></head><body>
+<a class="skip" href="#main">Skip to main content</a>
+<nav aria-label="Page sections"><div class="in"><b>CV Object Detector</b><a href="#results">Results</a><a href="#explore">Explore</a><a href="#method">Method</a><a href="#limits">Limits</a></div></nav>
+<main id="main">
+<section class="hero"><div>
+<p class="eyebrow">Malahil Ghauri · BS Artificial Intelligence</p>
+<h1>Finding shapes frame by frame, <em>scored against truth</em></h1>
+<p class="tag">A fully offline OpenCV pipeline — no learned model — measured on 300 synthetic frames with exact ground truth: 6 shapes in every frame.</p>
+</div>
+<div class="scene"><svg viewBox="0 0 340 260" role="img" aria-label="Camera viewfinder with bounding boxes around a circle, rectangle and triangle">
+<rect x="18" y="18" width="304" height="224" rx="14" fill="#0d1730" stroke="#38bdf8" stroke-width="3"/>
+<path d="M18 52 v-20 a14 14 0 0 1 14 -14 h20 M288 18 h20 a14 14 0 0 1 14 14 v20 M322 208 v20 a14 14 0 0 1 -14 14 h-20 M52 242 h-20 a14 14 0 0 1 -14 -14 v-20" fill="none" stroke="#facc15" stroke-width="5"/>
+<g class="drift"><circle cx="96" cy="104" r="34" fill="#38bdf8" opacity=".85"/><rect class="pulsebox" x="52" y="60" width="88" height="88" fill="none" stroke="#facc15" stroke-width="3"/></g>
+<rect x="196" y="62" width="76" height="56" fill="#4ade80" opacity=".85"/><rect x="188" y="54" width="92" height="72" fill="none" stroke="#4ade80" stroke-width="3"/>
+<path d="M150 214 L196 148 L242 214 Z" fill="#facc15" opacity=".9"/><rect x="142" y="140" width="108" height="82" fill="none" stroke="#facc15" stroke-width="3"/>
+<line class="scanline" x1="28" y1="34" x2="312" y2="34" stroke="#38bdf8" stroke-width="3" opacity=".8"/>
+</svg><p>Boxes, scores and honest misses</p></div></section>
+
+<section class="q"><b>Research question.</b> Which pipeline stages earn their place? Each stage was removed in turn and the same 300 frames were rescored.</section>
+
+<section class="grid" aria-label="Headline measured results">
+<article class="card" style="--c:#38bdf8"><span>Mean precision</span><strong>0.8914</strong><small>Shipped pipeline, 300 frames</small></article>
+<article class="card" style="--c:#facc15"><span>Mean recall</span><strong>0.8239</strong><small>About 4.94 of 6 shapes found per frame</small></article>
+<article class="card" style="--c:#4ade80"><span>Exact-match frames</span><strong>158 of 300</strong><small>52.7% of frames perfectly counted</small></article>
+<article class="card" style="--c:#38bdf8"><span>Original-run throughput</span><strong>126.58 FPS</strong><small>Effective FPS; median frame 4.26 ms</small></article>
+</section>
+
+<h2 id="explore">Explore the ablation</h2>
+<section class="panel">
+<label for="cond">Choose a condition</label>
+<select id="cond">
+<option value="b0">B0 global Otsu threshold</option>
+<option value="p1" selected>P1 shipped pipeline</option>
+<option value="p2">P2 no Gaussian blur</option>
+<option value="p3">P3 no morphology opening</option>
+</select>
+<div aria-hidden="true">
+<div class="bar-row"><span>Precision</span><div class="bar"><i id="barPre"></i></div><b id="valPre"></b></div>
+<div class="bar-row"><span>Recall</span><div class="bar"><i id="barRec"></i></div><b id="valRec"></b></div>
+<div class="bar-row"><span>Exact frames</span><div class="bar"><i id="barExa"></i></div><b id="valExa"></b></div>
+</div>
+<p class="readout" id="readout" aria-live="polite"></p>
+<p>All conditions ran on the same 300 synthetic frames (640 by 480, seed 42 generation). Ablation timing was measured on a shared machine, so its FPS values are not comparable with the 126.58 FPS headline from the original run. Accuracy is deterministic on this video and reproduces. This page replays recorded results only.</p>
+</section>
+
+<h2 id="results">Measured comparison table</h2>
+<div class="tblwrap"><table>
+<caption style="text-align:left;padding:13px 16px;color:var(--mut)">Full data in output/comparison.json. FPS here is the ablation run only.</caption>
+<thead><tr><th scope="col">Condition</th><th scope="col">Mean precision</th><th scope="col">Mean recall</th><th scope="col">Exact-match frames</th><th scope="col">Ablation FPS</th></tr></thead>
+<tbody>
+<tr><td>B0 global Otsu threshold</td><td>0.8890</td><td>0.8156</td><td>153 of 300</td><td>65.37</td></tr>
+<tr><td><b>P1 shipped pipeline</b></td><td><b>0.8914</b></td><td><b>0.8239</b></td><td><b>158 of 300</b></td><td>28.86</td></tr>
+<tr><td>P2 no Gaussian blur</td><td>0.8909</td><td>0.8222</td><td>155 of 300</td><td>39.42</td></tr>
+<tr><td>P3 no morphology opening</td><td>0.8897</td><td>0.8206</td><td>155 of 300</td><td>38.06</td></tr>
+</tbody></table></div>
+<p>Honest reading: the shipped pipeline is the most accurate condition and also the slowest in the ablation run, and the accuracy gaps are small — under 1 point of recall against every ablation. The main failure mode is specific: overlapping shapes merge into one contour, so the count drops when two shapes cross, and triangles are the weakest class at a mean 1.45 of 2 found.</p>
+
+<h2 id="method">How it works</h2>
+<section class="steps">
+<article class="step"><b>1</b><h3>Blur and threshold</h3><p>Greyscale, Gaussian blur, then adaptive thresholding for uneven light.</p></article>
+<article class="step"><b>2</b><h3>Clean the mask</h3><p>Morphological opening removes specks before contours are read.</p></article>
+<article class="step"><b>3</b><h3>Classify by shape</h3><p>Vertex count and circularity separate triangles, rectangles and circles.</p></article>
+<article class="step"><b>4</b><h3>Score every frame</h3><p>Precision, recall and stage timings recorded per frame.</p></article>
+</section>
+
+<h2 id="limits">Honest limits</h2>
+<section class="limit">
+<p><b>Synthetic video only.</b> Solid shapes on a plain background under even light. Real video with texture, shadows and moving backgrounds will score lower, and no real-world accuracy is claimed. Only three shapes are classified; irregular objects count as false positives. There is no tracker across frames, the area filter is tuned to this video, and speed numbers depend on the machine.</p>
+</section>
+
+<footer>Built and measured by Malahil Ghauri, BS AI student at The Islamia University of Bahawalpur. Code, claims ledger and reproduction notes live in the repository.<br>
+<a href="https://github.com/malahilghauri-design/cv-object-detector">github.com/malahilghauri-design/cv-object-detector</a></footer>
+</main>
+<script>
+"use strict";
+var DATA={
+ b0:{name:"B0 global Otsu threshold",pre:0.8890,rec:0.8156,exa:153,fps:65.37,note:"Fastest in the ablation run, least accurate."},
+ p1:{name:"P1 shipped pipeline",pre:0.8914,rec:0.8239,exa:158,fps:28.86,note:"Most accurate condition, slowest in this shared-machine ablation run."},
+ p2:{name:"P2 no Gaussian blur",pre:0.8909,rec:0.8222,exa:155,fps:39.42,note:"Removing blur costs a little recall."},
+ p3:{name:"P3 no morphology opening",pre:0.8897,rec:0.8206,exa:155,fps:38.06,note:"Removing opening also costs a little recall."}
+};
+var sel=document.getElementById("cond");
+function render(){
+ var d=DATA[sel.value];
+ document.getElementById("barPre").style.width=(d.pre*100)+"%";
+ document.getElementById("barRec").style.width=(d.rec*100)+"%";
+ document.getElementById("barExa").style.width=(d.exa/300*100)+"%";
+ document.getElementById("valPre").textContent=d.pre.toFixed(4);
+ document.getElementById("valRec").textContent=d.rec.toFixed(4);
+ document.getElementById("valExa").textContent=d.exa+" / 300";
+ document.getElementById("readout").innerHTML="<b>"+d.name+":</b> precision "+d.pre.toFixed(4)+", recall "+d.rec.toFixed(4)+", exact-match frames "+d.exa+" of 300, ablation FPS "+d.fps.toFixed(2)+". "+d.note;
+}
+sel.addEventListener("change",render);
+render();
+</script>
 </body></html>
